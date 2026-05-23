@@ -978,7 +978,7 @@ pub fn file_utils_parse_invalid_test() {
 
 pub fn keyword_info_all_keywords_test() {
   let keywords = keyword_info.all_keywords()
-  list.length(keywords) |> should.equal(8)
+  list.length(keywords) |> should.equal(11)
 
   let names = list.map(keywords, fn(k) { k.name })
   list.contains(names, "Measurements") |> should.be_true()
@@ -989,6 +989,10 @@ pub fn keyword_info_all_keywords_test() {
   list.contains(names, "Requires") |> should.be_true()
   list.contains(names, "Provides") |> should.be_true()
   list.contains(names, "Type") |> should.be_true()
+  // External-signal indicator keywords (caffeine_lang 6.1.0+).
+  list.contains(names, "from") |> should.be_true()
+  list.contains(names, "where") |> should.be_true()
+  list.contains(names, "and") |> should.be_true()
 
   // All descriptions should be non-empty
   list.each(keywords, fn(k) { { k.description != "" } |> should.be_true() })

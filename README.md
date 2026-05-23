@@ -33,6 +33,14 @@ caffeine format <path> [--check]
 caffeine types [--quiet]  # Show type system reference
 ```
 
+`compile` always writes the Terraform output (and the dependency graph
+when relations exist). When any measurement uses `from <source> where ...`
+external-signal indicators, it additionally writes a relay routing table
+at `build/relay/signals.json`, a bundled Gleam relay project at
+`build/relay/relay/`, and a GHA workflow at
+`.github/workflows/caffeine-relay.yml` — all relative to the current
+working directory, so run `caffeine compile` from your repo root.
+
 ## Development
 
 ```bash

@@ -38,5 +38,17 @@ pub fn all_keywords() -> List(KeywordMeta) {
       name: "Type",
       description: "Declares a type alias, a named reusable refined type.",
     ),
+    KeywordMeta(
+      name: "from",
+      description: "Sources an indicator value from a runtime relay (e.g. Langfuse). Used in `from <source> where <field> = <value> [and ...]` or the block form with `value:` extraction.",
+    ),
+    KeywordMeta(
+      name: "where",
+      description: "Introduces the match-clause chain on an external-signal indicator: `from <source> where <field> = <value>`.",
+    ),
+    KeywordMeta(
+      name: "and",
+      description: "Chains additional match clauses on an external-signal indicator: `where name = \"x\" and value = \"y\"`.",
+    ),
   ]
 }
