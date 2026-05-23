@@ -8,6 +8,7 @@ import caffeine_cli/distance
 import caffeine_cli/error_presenter
 import caffeine_cli/explanations
 import caffeine_cli/file_discovery
+import caffeine_cli/ingest
 import caffeine_cli/theme
 import caffeine_cli/tty
 import caffeine_lang/compiler.{type CompilationOutput}
@@ -16,6 +17,7 @@ import caffeine_lang/errors
 import caffeine_lang/frontend/formatter
 import caffeine_lang/source_file.{SourceFile, VendorMeasurementSource}
 import caffeine_lang/types
+import envoy
 import filepath
 import gleam/bool
 import gleam/list
@@ -84,6 +86,17 @@ pub fn run_format(
 @internal
 pub fn run_types(quiet: Bool) -> Result(Nil, String) {
   types_catalog(log_level_from_quiet(quiet), color.detect_color_mode())
+}
+
+/// Run the ingest command: pull unmanaged SLOs from Datadog and scaffold
+/// .caffeine source for them.
+@internal
+pub fn run_ingest(positional: List(String)) -> Result(Nil, String) {
+  let cwd = case envoy.get("PWD") {
+    Ok(p) -> p
+    Error(_) -> "."
+  }
+  ingest.run(positional, cwd)
 }
 
 /// Run the explain command: look up prose for an error code and render it.

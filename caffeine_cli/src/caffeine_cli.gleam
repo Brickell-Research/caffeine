@@ -219,6 +219,7 @@ fn dispatch(parsed: ParsedArgs) -> Result(Nil, String) {
     }
     "types" -> handler.run_types(quiet)
     "explain" -> handler.run_explain(parsed.positional)
+    "ingest" -> handler.run_ingest(parsed.positional)
     other -> Error(unknown_command_message(other))
   }
 }
