@@ -989,7 +989,7 @@ pub fn keyword_info_all_keywords_test() {
   list.contains(names, "Requires") |> should.be_true()
   list.contains(names, "Provides") |> should.be_true()
   list.contains(names, "Type") |> should.be_true()
-  // External-signal indicator keywords (caffeine_lang 6.1.2+).
+  // External-signal indicator keywords (caffeine_lang 6.2.0+).
   list.contains(names, "from") |> should.be_true()
   list.contains(names, "where") |> should.be_true()
   list.contains(names, "and") |> should.be_true()
