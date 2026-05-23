@@ -2,7 +2,7 @@
 # You typically do not need to edit this file
 
 packages = [
-  { name = "caffeine_lang", version = "6.3.0", build_tools = ["gleam"], requirements = ["datadog_query", "gleam_stdlib", "terra_madre"], otp_app = "caffeine_lang", source = "hex", outer_checksum = "0D4B417009DE514832A581A6FF6ADDCDBD9DF743C2C0F90CC7D47F6AC4D18CF6" },
+  { name = "caffeine_lang", version = "6.3.0", build_tools = ["gleam"], requirements = ["datadog_query", "gleam_stdlib", "terra_madre"], otp_app = "caffeine_lang", source = "hex", outer_checksum = "B78CCBD18F83A9AFF34CF79327873F874C34F2CBCCB09A2B4120679CF4376FC3" },
   { name = "datadog_query", version = "2.0.0", build_tools = ["gleam"], requirements = ["gleam_stdlib"], otp_app = "datadog_query", source = "hex", outer_checksum = "1B3F0A45D549EE7F33091008C5667C624CBFB59E4EB90856F208B74A50096EA3" },
   { name = "gleam_stdlib", version = "1.0.1", build_tools = ["gleam"], requirements = [], otp_app = "gleam_stdlib", source = "hex", outer_checksum = "D268F930A1F09925D2E66E336FC9F31F8DC50DB190585711B965E49E874A23CD" },
   { name = "gleeunit", version = "1.10.0", build_tools = ["gleam"], requirements = ["gleam_stdlib"], otp_app = "gleeunit", source = "hex", outer_checksum = "254B697FE72EEAD7BF82E941723918E421317813AC49923EE76A18C788C61E72" },
