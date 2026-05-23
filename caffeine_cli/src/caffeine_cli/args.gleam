@@ -42,7 +42,12 @@ pub fn commands() -> List(CommandSpec) {
       summary: "Compile measurements + expectations to a target",
       signature: "<measurements_dir> <expectations_dir> [output_path]",
       description: "Compile .caffeine measurements and expectations into the configured "
-        <> "code-generation target (Terraform by default, OpenTofu via --target).",
+        <> "code-generation target (Terraform by default, OpenTofu via --target). "
+        <> "When any measurement uses `from <source> where ...` external-signal "
+        <> "indicators, also emits the relay routing table at build/relay/signals.json, "
+        <> "the bundled relay project at build/relay/relay/, and the GHA workflow at "
+        <> ".github/workflows/caffeine-relay.yml — all relative to the current "
+        <> "working directory.",
       flags: [
         FlagSpec(
           "--target=<terraform|opentofu>",

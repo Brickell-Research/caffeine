@@ -18,6 +18,7 @@ import caffeine_lang/source_file.{SourceFile, VendorMeasurementSource}
 import caffeine_lang/types
 import filepath
 import gleam/bool
+import gleam/dict
 import gleam/list
 import gleam/option.{type Option}
 import gleam/result
@@ -223,8 +224,126 @@ fn compile(
         }
         option.None -> Nil
       }
+
+      // Relay artifacts (when the spec uses external-signal indicators).
+      // Hardcoded to CWD-relative paths so the generated GHA workflow's
+      // `.github/workflows/` and `build/relay/` references resolve correctly.
+      // Users running `caffeine compile` from somewhere other than their
+      // repo root will need to move them, but that's the same constraint
+      // most repo-anchored tooling makes.
+      write_relay_artifacts(output, log_level)
       Ok(Nil)
     }
+  }
+}
+
+const relay_signals_path = "build/relay/signals.json"
+
+const relay_workflow_path = ".github/workflows/caffeine-relay.yml"
+
+const relay_bundle_dir = "build/relay/relay"
+
+/// Write the three relay artifacts (signals.json, GHA workflow, bundled
+/// Gleam project) to fixed paths under the caller's CWD. No-op when
+/// `CompilationOutput.relay_signals` is None — caffeine_lang gates all
+/// three on the same condition (any expectation uses an external-signal
+/// indicator), so we follow that gate here too.
+///
+/// Each write is independent: a failure on one logs a warning and the
+/// rest still attempt. That's friendlier than aborting halfway through.
+fn write_relay_artifacts(
+  output: CompilationOutput,
+  log_level: LogLevel,
+) -> Nil {
+  case output.relay_signals {
+    option.None -> Nil
+    option.Some(signals) -> {
+      write_one_relay_artifact(
+        log_level,
+        relay_signals_path,
+        signals,
+        "Relay routing table",
+      )
+      case output.relay_workflow {
+        option.Some(workflow) ->
+          write_one_relay_artifact(
+            log_level,
+            relay_workflow_path,
+            workflow,
+            "Relay GHA workflow",
+          )
+        option.None -> Nil
+      }
+      case output.relay_bundle {
+        option.Some(bundle) -> write_relay_bundle(log_level, bundle)
+        option.None -> Nil
+      }
+    }
+  }
+}
+
+fn write_one_relay_artifact(
+  log_level: LogLevel,
+  path: String,
+  content: String,
+  description: String,
+) -> Nil {
+  case ensure_parent_dir(path) {
+    Error(err) ->
+      compile_presenter.log(
+        log_level,
+        "Warning: could not create directory for "
+          <> path
+          <> ": "
+          <> string.inspect(err),
+      )
+    Ok(_) ->
+      case simplifile.write(path, content) {
+        Ok(_) ->
+          compile_presenter.log(
+            log_level,
+            description <> " written to " <> path,
+          )
+        Error(err) ->
+          compile_presenter.log(
+            log_level,
+            "Warning: could not write " <> path <> ": " <> string.inspect(err),
+          )
+      }
+  }
+}
+
+/// Write every file in the relay bundle (path -> contents map) to disk
+/// under `relay_bundle_dir`. Bundle keys are relative paths within the
+/// project (e.g. "gleam.toml", "src/caffeine_relay.gleam"). Files in
+/// nested directories get their parent dirs auto-created.
+fn write_relay_bundle(
+  log_level: LogLevel,
+  bundle: dict.Dict(String, String),
+) -> Nil {
+  bundle
+  |> dict.to_list
+  |> list.each(fn(pair) {
+    let #(relative_path, content) = pair
+    let abs_path = filepath.join(relay_bundle_dir, relative_path)
+    write_one_relay_artifact(
+      log_level,
+      abs_path,
+      content,
+      "Relay bundle file",
+    )
+  })
+}
+
+/// Ensure the parent directory of `path` exists. Idempotent: returns Ok
+/// even if it was already there. Used as a guard before every
+/// `simplifile.write` so we don't fail just because the user hasn't
+/// pre-created `build/relay/relay/src/`.
+fn ensure_parent_dir(path: String) -> Result(Nil, simplifile.FileError) {
+  let parent = filepath.directory_name(path)
+  case parent {
+    "" | "." -> Ok(Nil)
+    dir -> simplifile.create_directory_all(dir)
   }
 }
 
