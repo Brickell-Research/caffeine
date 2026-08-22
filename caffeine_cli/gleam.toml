@@ -1,13 +1,13 @@
 name = "caffeine_cli"
-version = "6.3.1"
+version = "6.3.2"
 description = "CLI for the Caffeine compiler."
 licences = ["GPL-3.0"]
 
 target = "erlang"
 
 [dependencies]
-caffeine_lang = ">= 6.3.1 and < 7.0.0"
-gleam_stdlib = ">= 0.70.0 and < 1.0.2"
+caffeine_lang = ">= 6.3.2 and < 7.0.0"
+gleam_stdlib = ">= 1.0.0 and < 2.0.0"
 gleam_community_ansi = ">= 1.4.0 and < 2.0.0"
 simplifile = ">= 2.4.0 and < 3.0.0"
 filepath = ">= 1.1.0 and < 2.0.0"
