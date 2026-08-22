@@ -19,7 +19,7 @@ env:
   # bytecode is per-Bun-version, so bumping this requires re-testing the
   # produced binary still launches.
   BUN_VERSION: "1.3.14"
-  GLEAM_VERSION: "1.17.0"
+  GLEAM_VERSION: "1.18.1"
   OTP_VERSION: "27"
   REBAR3_VERSION: "3.25.0"
 
