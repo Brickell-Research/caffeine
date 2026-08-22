@@ -130,29 +130,23 @@ jobs:
           cd caffeine_lsp && gleam build --target javascript
           cd ../caffeine_cli && gleam build --target javascript
 
-      - name: Compile current and ESM-splitting binaries
+      - name: Compile release binary
         shell: bash
         env:
           BUN_TARGET: ${{ matrix.target.bun_target }}
           BINARY_EXT: ${{ matrix.target.ext }}
         run: |
           mkdir -p dist
-          bun build --compile --minify --bytecode \
-            --no-compile-autoload-dotenv --no-compile-autoload-bunfig \
-            --target="$BUN_TARGET" \
-            --outfile "dist/caffeine-reference${BINARY_EXT}" \
-            main.mjs
           bun build --compile --minify --bytecode --format=esm --splitting \
             --no-compile-autoload-dotenv --no-compile-autoload-bunfig \
             --target="$BUN_TARGET" \
-            --outfile "dist/caffeine-candidate${BINARY_EXT}" \
+            --outfile "dist/caffeine${BINARY_EXT}" \
             main.mjs
 
-      - name: Smoke test and compare compiled binaries
+      - name: Smoke test compiled binary
         shell: bash
         env:
           BINARY_EXT: ${{ matrix.target.ext }}
         run: >-
           bun run scripts/smoke-compiled.ts
-          "./dist/caffeine-candidate${BINARY_EXT}"
-          "./dist/caffeine-reference${BINARY_EXT}"
+          "./dist/caffeine${BINARY_EXT}"

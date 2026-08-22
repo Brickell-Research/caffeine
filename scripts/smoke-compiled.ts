@@ -78,40 +78,17 @@ async function smoke(binary: string, outputPath: string): Promise<void> {
   }
 }
 
-const candidateArg = Bun.argv[2];
-const referenceArg = Bun.argv[3];
-if (!candidateArg || Bun.argv.length > 4) {
-  throw new Error(
-    "Usage: bun run scripts/smoke-compiled.ts <candidate> [reference]",
-  );
+const binaryArg = Bun.argv[2];
+if (!binaryArg || Bun.argv.length > 3) {
+  throw new Error("Usage: bun run scripts/smoke-compiled.ts <binary>");
 }
 
-const candidate = absolute(candidateArg);
-const reference = referenceArg ? absolute(referenceArg) : undefined;
+const binary = absolute(binaryArg);
 const temporaryDirectory = await mkdtemp(join(tmpdir(), "caffeine-smoke-"));
 
 try {
-  const candidateOutput = join(temporaryDirectory, "candidate.tf");
-  await smoke(candidate, candidateOutput);
-
-  if (reference) {
-    const referenceOutput = join(temporaryDirectory, "reference.tf");
-    await smoke(reference, referenceOutput);
-
-    const [candidateBytes, referenceBytes] = await Promise.all([
-      readFile(candidateOutput),
-      readFile(referenceOutput),
-    ]);
-    if (!candidateBytes.equals(referenceBytes)) {
-      throw new Error("Candidate compilation output differs from reference");
-    }
-  }
-
-  console.log(
-    reference
-      ? `Compiled smoke and output parity passed: ${candidate} vs ${reference}`
-      : `Compiled smoke passed: ${candidate}`,
-  );
+  await smoke(binary, join(temporaryDirectory, "output.tf"));
+  console.log(`Compiled smoke passed: ${binary}`);
 } finally {
   await rm(temporaryDirectory, { recursive: true, force: true });
 }
