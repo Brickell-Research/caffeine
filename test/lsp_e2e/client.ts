@@ -71,20 +71,25 @@ export class LspTestClient {
   private readLoopPromise: Promise<void> | null = null;
   private closed = false;
   private rootDir: string;
-  private entrypoint: "dev" | "production";
+  private entrypoint: "dev" | "production" | { executable: string };
 
-  constructor(rootDir: string, entrypoint: "dev" | "production" = "dev") {
+  constructor(
+    rootDir: string,
+    entrypoint: "dev" | "production" | { executable: string } = "dev",
+  ) {
     this.rootDir = rootDir;
     this.entrypoint = entrypoint;
   }
 
   /** Start the LSP server subprocess and begin reading responses. */
   async start(): Promise<void> {
-    const args = this.entrypoint === "production"
-      ? ["run", "main.mjs", "lsp"]
-      : ["run", "lsp_server.ts"];
+    const command = typeof this.entrypoint === "object"
+      ? [this.entrypoint.executable, "lsp"]
+      : this.entrypoint === "production"
+      ? ["bun", "run", "main.mjs", "lsp"]
+      : ["bun", "run", "lsp_server.ts"];
 
-    this.process = Bun.spawn(["bun", ...args], {
+    this.process = Bun.spawn(command, {
       cwd: this.rootDir,
       stdin: "pipe",
       stdout: "pipe",
