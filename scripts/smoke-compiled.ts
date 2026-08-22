@@ -1,4 +1,4 @@
-import { mkdtemp, readFile, rm } from "node:fs/promises";
+import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { isAbsolute, join, resolve } from "node:path";
 import { LspTestClient } from "../test/lsp_e2e/client.ts";
@@ -51,7 +51,13 @@ async function smoke(binary: string, outputPath: string): Promise<void> {
     throw new Error(`Unexpected --help output from ${binary}`);
   }
 
-  await run(binary, ["format", "--check", FORMAT_FIXTURE]);
+  // Git may check text fixtures out with CRLF on Windows. Exercise the
+  // formatter with canonical source so this smoke test validates the binary,
+  // not the runner's checkout policy.
+  const formatFixture = `${outputPath}.caffeine`;
+  const source = await readFile(FORMAT_FIXTURE, "utf8");
+  await writeFile(formatFixture, source.replaceAll("\r\n", "\n"));
+  await run(binary, ["format", "--check", formatFixture]);
   await run(binary, [
     "compile",
     "--quiet",
