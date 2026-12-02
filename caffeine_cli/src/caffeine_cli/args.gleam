@@ -91,6 +91,17 @@ pub fn commands() -> List(CommandSpec) {
       flags: [],
       examples: ["caffeine explain E100", "caffeine explain e303"],
     ),
+    CommandSpec(
+      name: "ingest",
+      summary: "Scaffold .caffeine source from existing Datadog SLOs",
+      signature: "<measurements_dir> <expectations_dir>",
+      description: "List SLOs from Datadog, skip those already managed by Caffeine, "
+        <> "and walk the rest interactively to scaffold matching .caffeine "
+        <> "source. Credentials come from DD_API_KEY, DD_APP_KEY, and "
+        <> "(optional) DD_SITE in the process env or a .env in the cwd.",
+      flags: [],
+      examples: ["caffeine ingest measurements/ expectations/"],
+    ),
   ]
 }
 
