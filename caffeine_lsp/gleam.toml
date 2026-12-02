@@ -6,7 +6,7 @@ licences = ["GPL-3.0"]
 target = "javascript"
 
 [dependencies]
-caffeine_lang = ">= 6.3.3 and < 7.0.0"
+caffeine_lang = ">= 6.3.4 and < 7.0.0"
 gleam_stdlib = ">= 1.0.0 and < 2.0.0"
 
 [dev_dependencies]
