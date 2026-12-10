@@ -7,7 +7,7 @@
 # You should check this file into your source control repository.
 
 packages = [
-  { name = "caffeine_lang", version = "6.4.0", build_tools = ["gleam"], requirements = ["datadog_query", "gleam_stdlib", "terra_madre"], otp_app = "caffeine_lang", source = "hex", outer_checksum = "3B60041D72DB77EB2991D69A670E743D8A714A28F61FB92980425C72671C075B" },
+  { name = "caffeine_lang", version = "6.4.2", build_tools = ["gleam"], requirements = ["datadog_query", "gleam_stdlib", "terra_madre"], otp_app = "caffeine_lang", source = "hex", outer_checksum = "BDFCCE880FA06C073E166642B35B47C780E778CD30213CA76E9CDF2BE31B58CD" },
   { name = "datadog_query", version = "2.0.1", build_tools = ["gleam"], requirements = ["gleam_stdlib"], otp_app = "datadog_query", source = "hex", outer_checksum = "8464D8E6E9CC727FEC1E7A9EE81BA253A877F317A8601B1FCAB6DE3C84A1D054" },
   { name = "gleam_stdlib", version = "1.3.1", build_tools = ["gleam"], requirements = [], otp_app = "gleam_stdlib", source = "hex", outer_checksum = "69D902D3C23D5559956C5C1A2FAFD5B33CFEC98BD0E9BDD9309A45F2BA9FBA7D" },
   { name = "gleeunit", version = "1.11.0", build_tools = ["gleam"], requirements = ["gleam_stdlib"], otp_app = "gleeunit", source = "hex", outer_checksum = "EC31ABA74256AEA531EDF8169931D775BBB384FED0A8A1BDC4DD9354E3E21826" },
@@ -15,6 +15,6 @@ packages = [
 ]
 
 [requirements]
-caffeine_lang = { version = ">= 6.4.0 and < 7.0.0" }
+caffeine_lang = { version = ">= 6.4.2 and < 7.0.0" }
 gleam_stdlib = { version = ">= 1.0.0 and < 2.0.0" }
 gleeunit = { version = ">= 1.0.2" }
