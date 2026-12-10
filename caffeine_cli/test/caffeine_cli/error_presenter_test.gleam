@@ -7,7 +7,8 @@ import gleeunit/should
 
 const off = color.ColorDisabled
 
-const sample_source: String = "line 1
+const sample_source: String =
+  "line 1
 line 2
 line 3 BAD HERE
 line 4
