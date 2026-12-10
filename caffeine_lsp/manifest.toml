@@ -15,6 +15,6 @@ packages = [
 ]
 
 [requirements]
-caffeine_lang = { version = ">= 6.3.4 and < 7.0.0" }
+caffeine_lang = { version = ">= 6.4.0 and < 7.0.0" }
 gleam_stdlib = { version = ">= 1.0.0 and < 2.0.0" }
 gleeunit = { version = ">= 1.0.2" }
