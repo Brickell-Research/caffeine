@@ -978,9 +978,10 @@ pub fn file_utils_parse_invalid_test() {
 
 pub fn keyword_info_all_keywords_test() {
   let keywords = keyword_info.all_keywords()
-  list.length(keywords) |> should.equal(8)
+  list.length(keywords) |> should.equal(9)
 
   let names = list.map(keywords, fn(k) { k.name })
+  list.contains(names, "Escalates") |> should.be_true()
   list.contains(names, "Measurements") |> should.be_true()
   list.contains(names, "Expectations") |> should.be_true()
   list.contains(names, "measured") |> should.be_true()
