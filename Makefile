@@ -53,10 +53,10 @@ dev-link:
 dev-unlink:
 	@echo "Restoring caffeine_lang to Hex dependency..."
 	@VERSION=$$(awk -F'"' '/^version = /{print $$2; exit}' caffeine_cli/gleam.toml); \
-	  echo "Pinning to >= $$VERSION and < 6.4.1"; \
-	  cd caffeine_cli && sed -i.bak "s|caffeine_lang = .*|caffeine_lang = \">= $$VERSION and < 6.4.1\"|" gleam.toml && rm gleam.toml.bak
+	  echo "Pinning to >= $$VERSION and < 6.4.2"; \
+	  cd caffeine_cli && sed -i.bak "s|caffeine_lang = .*|caffeine_lang = \">= $$VERSION and < 6.4.2\"|" gleam.toml && rm gleam.toml.bak
 	@VERSION=$$(awk -F'"' '/^version = /{print $$2; exit}' caffeine_cli/gleam.toml); \
-	  cd caffeine_lsp && sed -i.bak "s|caffeine_lang = .*|caffeine_lang = \">= $$VERSION and < 6.4.1\"|" gleam.toml && rm gleam.toml.bak
+	  cd caffeine_lsp && sed -i.bak "s|caffeine_lang = .*|caffeine_lang = \">= $$VERSION and < 6.4.2\"|" gleam.toml && rm gleam.toml.bak
 	@echo "Restored. Safe to commit."
 
 # Refresh manifest outer_checksums for caffeine_lang, then commit and tag.

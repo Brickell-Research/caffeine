@@ -8,7 +8,7 @@
 
 packages = [
   { name = "argv", version = "1.1.0", build_tools = ["gleam"], requirements = [], otp_app = "argv", source = "hex", outer_checksum = "3277D100448BDB4A29B6D58C0F36F631CBC349E8BDD09766C6309DF202831140" },
-  { name = "caffeine_lang", version = "6.4.0", build_tools = ["gleam"], requirements = ["datadog_query", "gleam_stdlib", "terra_madre"], otp_app = "caffeine_lang", source = "hex", outer_checksum = "3B60041D72DB77EB2991D69A670E743D8A714A28F61FB92980425C72671C075B" },
+  { name = "caffeine_lang", version = "6.4.2", build_tools = ["gleam"], requirements = ["datadog_query", "gleam_stdlib", "terra_madre"], otp_app = "caffeine_lang", source = "hex", outer_checksum = "BDFCCE880FA06C073E166642B35B47C780E778CD30213CA76E9CDF2BE31B58CD" },
   { name = "datadog_query", version = "2.0.1", build_tools = ["gleam"], requirements = ["gleam_stdlib"], otp_app = "datadog_query", source = "hex", outer_checksum = "8464D8E6E9CC727FEC1E7A9EE81BA253A877F317A8601B1FCAB6DE3C84A1D054" },
   { name = "envoy", version = "1.2.0", build_tools = ["gleam"], requirements = ["gleam_stdlib"], otp_app = "envoy", source = "hex", outer_checksum = "9C6FBB6BFA02A52798BEEC5977A738CAD6E4A057F4B67FD0C8061AD2502C191A" },
   { name = "filepath", version = "1.1.2", build_tools = ["gleam"], requirements = ["gleam_stdlib"], otp_app = "filepath", source = "hex", outer_checksum = "B06A9AF0BF10E51401D64B98E4B627F1D2E48C154967DA7AF4D0914780A6D40A" },
@@ -25,7 +25,7 @@ packages = [
 
 [requirements]
 argv = { version = ">= 1.0.2 and < 2.0.0" }
-caffeine_lang = { version = ">= 6.4.0 and < 7.0.0" }
+caffeine_lang = { version = ">= 6.4.2 and < 7.0.0" }
 envoy = { version = ">= 1.1.0 and < 2.0.0" }
 filepath = { version = ">= 1.1.0 and < 2.0.0" }
 gleam_community_ansi = { version = ">= 1.4.0 and < 2.0.0" }
