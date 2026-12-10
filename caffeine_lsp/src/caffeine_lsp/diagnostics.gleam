@@ -621,6 +621,15 @@ fn validator_error_to_diagnostic(
           <> referenced_by
           <> "'",
       )
+    validator.EscalatesWithoutMeasurement(item_name) ->
+      name_diagnostic(
+        content,
+        item_name,
+        DsError,
+        "Expectation '"
+          <> item_name
+          <> "' uses 'Escalates to' but has no 'as measured by', so there is no SLO to alert on",
+      )
   }
 }
 

@@ -35,6 +35,10 @@ pub fn all_keywords() -> List(KeywordMeta) {
       description: "Defines the values a measurement or expectation provides as output.",
     ),
     KeywordMeta(
+      name: "Escalates",
+      description: "Used with 'to' to list notification handles that Datadog burn rate alerts notify when the SLO burns its error budget too fast.",
+    ),
+    KeywordMeta(
       name: "Type",
       description: "Declares a type alias, a named reusable refined type.",
     ),

@@ -89,6 +89,7 @@ fn classify_token(
     // Envelope + envelope-clause keywords
     token.KeywordAssumes -> Ok(#(stt_keyword, 7))
     token.KeywordGuarantees -> Ok(#(stt_keyword, 10))
+    token.KeywordEscalates -> Ok(#(stt_keyword, 9))
     token.KeywordOver -> Ok(#(stt_keyword, 4))
     token.KeywordWindow -> Ok(#(stt_keyword, 6))
     token.KeywordAs -> Ok(#(stt_keyword, 2))
