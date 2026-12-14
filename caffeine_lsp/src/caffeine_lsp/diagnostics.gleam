@@ -11,6 +11,7 @@ import caffeine_lsp/lsp_types.{DsError, DsWarning}
 import caffeine_lsp/position_utils
 import gleam/bool
 import gleam/dict
+import gleam/float
 import gleam/int
 import gleam/list
 import gleam/option.{type Option}
@@ -628,7 +629,51 @@ fn validator_error_to_diagnostic(
         DsError,
         "Expectation '"
           <> item_name
-          <> "' uses 'Escalates to' but has no 'as measured by', so there is no SLO to alert on",
+          <> "' uses 'Escalates' but has no 'as measured by', so there is no SLO to alert on",
+      )
+    validator.InvalidBurnRate(item_name, rate) ->
+      name_diagnostic(
+        content,
+        item_name,
+        DsError,
+        "Expectation '"
+          <> item_name
+          <> "' escalates burn above "
+          <> float.to_string(rate)
+          <> "x, but a burn rate must be above 1x (at 1x the error budget lasts exactly the SLO window)",
+      )
+    validator.InvalidBurnWindow(item_name, window) ->
+      name_diagnostic(
+        content,
+        item_name,
+        DsError,
+        "Expectation '"
+          <> item_name
+          <> "' escalates burn for "
+          <> window
+          <> ", but the burn window must be a whole number of hours between 1h and 48h",
+      )
+    validator.InvalidSilenceDuration(item_name, duration) ->
+      name_diagnostic(
+        content,
+        item_name,
+        DsError,
+        "Expectation '"
+          <> item_name
+          <> "' escalates silence longer than "
+          <> duration
+          <> ", but the silence duration must be a whole number of minutes of at least 10m",
+      )
+    validator.DuplicateEscalation(item_name, kind) ->
+      name_diagnostic(
+        content,
+        item_name,
+        DsError,
+        "Expectation '"
+          <> item_name
+          <> "' escalates '"
+          <> kind
+          <> "' more than once",
       )
   }
 }

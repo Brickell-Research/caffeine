@@ -42,7 +42,7 @@ pub fn get_semantic_tokens(content: String) -> List(Int) {
 }
 
 fn encode_tokens(tokens: List(PositionedToken)) -> List(Int) {
-  encode_loop(tokens, 0, 0, [])
+  encode_loop(tokens, 0, 0, False, [])
   |> list.reverse
 }
 
@@ -50,6 +50,7 @@ fn encode_loop(
   tokens: List(PositionedToken),
   prev_line: Int,
   prev_col: Int,
+  in_escalates: Bool,
   acc: List(Int),
 ) -> List(Int) {
   case tokens {
@@ -59,8 +60,20 @@ fn encode_loop(
         [next, ..] -> Ok(next.token)
         [] -> Error(Nil)
       }
-      case classify_token(tok.token, next_token) {
-        Error(_) -> encode_loop(rest, prev_line, prev_col, acc)
+      // Between `Escalates` and its first target, words like `burn`,
+      // `silence`, `when` and `to` are contextual keywords, not identifiers.
+      let classified = case in_escalates, tok.token {
+        True, token.Identifier(name) -> Ok(#(stt_keyword, string.length(name)))
+        True, token.KeywordX -> Ok(#(stt_keyword, 1))
+        _, _ -> classify_token(tok.token, next_token)
+      }
+      let in_escalates = case tok.token {
+        token.KeywordEscalates -> True
+        token.LiteralString(_) -> False
+        _ -> in_escalates
+      }
+      case classified {
+        Error(_) -> encode_loop(rest, prev_line, prev_col, in_escalates, acc)
         Ok(#(token_type, length)) -> {
           // Tokenizer uses 1-indexed, LSP uses 0-indexed
           let line = tok.line - 1
@@ -73,7 +86,7 @@ fn encode_loop(
           // Prepended in reverse field order since the list is reversed at the end.
           // After reversal, each group becomes: deltaLine, deltaStartChar, length, tokenType, tokenModifiers
           let new_acc = [0, token_type, length, delta_col, delta_line, ..acc]
-          encode_loop(rest, line, col, new_acc)
+          encode_loop(rest, line, col, in_escalates, new_acc)
         }
       }
     }
