@@ -82,6 +82,25 @@ _base (Requires): { env: String }
   }
 }
 
+pub fn invalid_silence_duration_diagnostic_test() {
+  let source =
+    "\"checkout\":
+  Guarantees 99.9% over 30d window as measured by \"api\" with: {}
+  Escalates silence when longer than 5m to \"@slack-oncall\"
+"
+  let diags = diagnostics.get_diagnostics(source)
+  case diags {
+    [diag] -> {
+      diag.severity |> should.equal(lsp_types.DsError)
+      diag.message
+      |> should.equal(
+        "Expectation 'checkout' escalates silence longer than 5m, but the silence duration must be a whole number of minutes of at least 10m",
+      )
+    }
+    _ -> should.fail()
+  }
+}
+
 pub fn undefined_extendable_diagnostic_test() {
   let source =
     "_base (Provides): {}
@@ -497,6 +516,18 @@ pub fn semantic_tokens_boolean_as_keyword_test() {
   // Find a token with length 4 (true) and type 0 (keyword)
   let has_true_keyword = find_token_with_type_and_length(tokens, 0, 4)
   has_true_keyword |> should.be_true()
+}
+
+// ==== escalation clause words ====
+// * contextual words between Escalates and its targets tokenized as keyword
+pub fn semantic_tokens_escalation_words_as_keyword_test() {
+  let source =
+    "\"checkout\":
+  Guarantees 99.9% over 30d window as measured by \"api\" with: {}
+  Escalates silence when longer than 30m to \"@slack-oncall\""
+  let tokens = semantic_tokens.get_semantic_tokens(source)
+  // "silence" has length 7 and type 0 (keyword)
+  find_token_with_type_and_length(tokens, 0, 7) |> should.be_true()
 }
 
 // ==== colon as operator ====

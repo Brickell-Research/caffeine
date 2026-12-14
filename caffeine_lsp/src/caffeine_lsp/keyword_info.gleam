@@ -36,7 +36,7 @@ pub fn all_keywords() -> List(KeywordMeta) {
     ),
     KeywordMeta(
       name: "Escalates",
-      description: "Used with 'to' to list notification handles that Datadog burn rate alerts notify when the SLO burns its error budget too fast.",
+      description: "Routes alerts to notification handles: `Escalates [burn [when above <N>x for <hours>] | silence [when longer than <duration>]] to \"@handle\"`. `burn` alerts when the SLO burns its error budget too fast; `silence` alerts when its data stops reporting. A bare `Escalates to` routes both at their defaults.",
     ),
     KeywordMeta(
       name: "Type",
